@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIDE &amp; CRAFT | Handcrafted Genuine Leather Jackets &amp; Custom Apparel</title>
+<meta name="description" content="Handcrafted genuine leather jackets, superhero jackets, Indian embroidered jackets and custom apparel. Made fresh to order in Pakistan. Free delivery to the USA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf8;--card:#fff;--ink:#17191d;--mute:#5d636c;--line:#e6e3dd;--brand:#1f3d36;--tan:#b9772f;--soft:#f1eee8;--r:12px}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.15}
+a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.top{background:var(--brand);color:#fff;text-align:center;font-size:14px;padding:7px 10px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;text-decoration:none;letter-spacing:.5px}
+.logo small{display:block;font:500 11px Inter;color:var(--mute);letter-spacing:0}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:8px 11px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover,nav a.on{background:var(--soft)}
+.cartb{background:var(--brand);color:#fff!important}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--brand);color:#fff;padding:12px 22px;border-radius:999px;font:600 15px Inter;text-decoration:none}
+.btn:hover{filter:brightness(1.15)}.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}.btn.wa{background:#1a9e53}
+.hero{background:linear-gradient(120deg,#17261f,#2c1f14);color:#fff;padding:72px 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,58px);font-weight:800}
+.hero p{color:#e5e0d6;margin:16px 0 24px;max-width:56ch}
+.hero .pic{aspect-ratio:4/5;border-radius:var(--r);background:#ffffff14 center/cover;border:1px solid #ffffff30;display:grid;place-items:center;color:#ffffff90;text-align:center;padding:20px}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:-28px auto 0;position:relative}
+.perks div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-weight:500}
+section.pg{display:none;padding:44px 0 70px}section.pg.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}.sub{color:var(--mute);margin-bottom:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 26px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;cursor:pointer;font:500 14px Inter}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.card:hover{border-color:var(--ink)}
+.card img{aspect-ratio:4/5;width:100%;object-fit:cover;background:var(--soft)}
+.card .t{padding:12px 14px 16px}.card h3{font-size:17px;margin-bottom:4px}.price{font-weight:700;color:var(--brand)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:30px}
+.cats a{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;text-decoration:none;font:700 18px 'Bricolage Grotesque'}
+.cats a:hover{background:var(--brand);color:#fff}
+.txt{max-width:760px}.txt p,.txt li{margin-bottom:12px}.txt h3{margin:24px 0 8px;font-size:21px}.txt ul{padding-left:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfcac1;border-radius:8px;font:inherit;background:#fff;margin:4px 0 12px}
+label{font-weight:600;font-size:14px}
+.gal{columns:4 220px;column-gap:14px}.gal img{margin-bottom:14px;border-radius:10px;width:100%}
+footer{background:#14161a;color:#c9ccd1;padding:44px 0 90px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px}
+footer h3{color:#fff;font-size:17px;margin-bottom:10px}footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{color:#fff}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:#1a9e53;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 6px 20px #0004}
+#modal{position:fixed;inset:0;background:#000a;z-index:40;display:none;overflow:auto;padding:20px}
+#modal.on{display:block}
+.mb{background:#fff;max-width:960px;margin:20px auto;border-radius:var(--r);padding:24px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:30px;cursor:pointer}
+.big{aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:10px;background:var(--soft)}
+.th{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.th img{width:62px;height:62px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}.th img.on{border-color:var(--ink)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.sz{border:1px solid #bdb8ae;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font:600 14px Inter}.sz.on{background:var(--ink);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{border:1px solid var(--line);padding:6px 8px;text-align:center}th{background:var(--soft)}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.hero .wrap,.two,.mb{grid-template-columns:1fr}.hero .pic{display:none}nav{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">Free delivery to the USA &nbsp;|&nbsp; Worldwide shipping &nbsp;|&nbsp; Made fresh to order</div>
+<header><div class="wrap bar">
+<a class="logo" href="#home"><img src="/logo.png" alt="HIDE &amp; CRAFT" style="height:56px;width:auto"></a>
+<nav id="nav"></nav></div></header>
+
+<main>
+<section class="pg" id="p-home">
+ <img src="/banner.jpg" alt="HIDE &amp; CRAFT" style="width:100%;display:block">
+<div class="hero"><div class="wrap">
+<div><h1>Handcrafted with Passion, Made to Last</h1>
+<p>Premium genuine leather jackets and custom apparel, made fresh for you in Pakistan. Timeless design, quality hides and careful craftsmanship, delivered worldwide.</p>
+<a class="btn" href="#shop">Shop the collection</a> <a class="btn alt" href="#custom" style="background:transparent;color:#fff;border-color:#fff">Order a custom piece</a></div>
+<div class="pic" id="heroPic">Add a hero photo: put hero.jpg in the images folder and set HERO_IMAGE in the code</div>
+</div></div>
+<div class="wrap"><div class="perks"><div>🌎 International shipping available</div><div>🇺🇸 Free delivery to the USA</div><div>🎁 Perfect for gifting</div><div>✨ Custom options on selected products</div></div>
+<div class="txt" style="margin-top:44px;max-width:860px"><h2>Welcome to our shop!</h2>
+<p>Discover unique, thoughtfully handmade products created with care, quality, and attention to detail. Whether you're shopping for yourself or looking for a special gift, you'll find something worth taking home.</p>
+<p>Explore our latest collection and find your favorite today. Add it to your cart and place your order with confidence. Thank you for supporting our small business!</p></div>
+<h2 style="margin-top:40px">Shop by category</h2><div class="cats" id="homeCats"></div>
+<h2 style="margin-top:50px">Featured pieces</h2><div class="grid" id="featured" style="margin-top:14px"></div>
+<h2 style="margin-top:50px">Size guide</h2><img src="/images/size-guide.png" alt="HIDE &amp; CRAFT size guide" style="width:100%;border-radius:12px;margin-top:14px"></div>
+</section>
+
+<section class="pg" id="p-shop"><div class="wrap"><h2>Shop</h2><p class="sub">Tap any item to see photos, sizes and price.</p>
+<div class="chips" id="chips"></div><div class="grid" id="shopGrid"></div></div></section>
+
+<section class="pg" id="p-about"><div class="wrap txt"><h2>About HIDE &amp; CRAFT</h2><p class="sub">Handcrafted Leather Jackets &amp; Custom Apparel. Premium quality, made fresh for you.</p>
+<p>At Hide &amp; Craft, we believe a great leather jacket is more than clothing. It's a piece made to last.</p>
+<p>Based in Pakistan, we create premium leather jackets and apparel with a focus on timeless design, quality materials, and careful craftsmanship. Each piece is made fresh for our customers, allowing us to offer personalized details, custom designs, and branding options.</p>
+<p>From classic biker jackets to modern fashion styles, our goal is to bring authentic leather craftsmanship to customers around the world.</p>
+<p>Thank you for supporting our small business and the craftsmanship behind every piece.</p>
+<a class="btn" href="#shop">Browse jackets</a></div></section>
+
+<section class="pg" id="p-gallery"><div class="wrap"><h2>Photo gallery</h2><p class="sub">A look at our work.</p><div class="gal" id="gal"></div></div></section>
+
+<section class="pg" id="p-shipping"><div class="wrap txt"><h2>Shipping policy</h2>
+<h3>Worldwide delivery</h3><p>We ship to customers all over the world.</p>
+<h3>Free delivery to the USA</h3><p>All orders shipped to the United States include free delivery.</p>
+<h3>Delivery time</h3><p>Shipping takes approximately 10-15 days, or as per the courier company's policy. We usually ship with FedEx and other trusted international couriers.</p>
+<h3>Making time</h3><p>Each item is made fresh. Making time is 7-10 working days for small orders. Larger or custom orders may need more time and we will confirm this with you before starting.</p>
+<h3>Tracking</h3><p>Once your order ships, we send you the courier tracking number by email or WhatsApp.</p>
+<h3>Customs and duties</h3><p>Import duties or taxes charged by your country, if any, are the responsibility of the buyer.</p></div></section>
+
+<section class="pg" id="p-returns"><div class="wrap txt"><h2>Return policy</h2>
+<p class="note">Edit the details below to match your real policy before launching.</p>
+<h3>Wrong or damaged items</h3><p>If your order arrives damaged or not as described, contact us within 7 days of delivery with photos. We will repair, replace or refund the item.</p>
+<h3>Size issues</h3><p>Please check the size chart before ordering. If the item does not fit, contact us and we will help with an exchange or alteration where possible.</p>
+<h3>Custom orders</h3><p>Items made to custom measurements, designs or branding cannot be returned unless they have a manufacturing defect.</p>
+<h3>How to start a return</h3><p>Email info@hideandcrafts.com or message us on WhatsApp with your order details and photos.</p></div></section>
+
+<section class="pg" id="p-custom"><div class="wrap txt"><h2>Order making policy</h2>
+<h3>Made fresh for you</h3><p>Every jacket is cut and stitched after you order, which lets us offer personalized details, custom designs and branding options.</p>
+<h3>How ordering works</h3><ul><li>Choose your item and size, or send us your own measurements and design.</li><li>Contact us on WhatsApp or email to confirm details and price.</li><li>Pay by bank transfer or Payoneer (see Payments).</li><li>We make your order in 7-10 working days for small orders.</li><li>We ship by FedEx or another courier. Delivery takes about 10-15 days.</li></ul>
+<h3>Custom options</h3><p>Custom size, colour, lining, embroidery, logos and costume designs are available on selected products. Send us photos or a sketch and we will quote you.</p>
+<a class="btn wa" id="waCustom" target="_blank" rel="noopener">Ask about a custom order</a></div></section>
+
+<section class="pg" id="p-payments"><div class="wrap txt"><h2>Payments</h2>
+<p>Place your order, then contact us on WhatsApp or email. We confirm the total and you send the amount by one of these methods.</p>
+<div class="box"><h3>Bank transfer</h3><p>Account title: <b>HIDE &amp; CRAFT</b><br>Bank: <b>United Bank Limited (UBL Ameen), Khokhar Mall Plaza Branch, code 2522</b><br>IBAN: <b>PK51UNIL0109000370647153</b><br>Account number: <b>370647153</b><br>SWIFT: <b>UNILPKKA</b></p></div><br>
+<div class="box"><h3>Payoneer (USD, USA bank transfer)</h3><p>Bank name: <b>Citibank</b><br>Bank address: <b>111 Wall Street, New York, NY 10043, USA</b><br>Routing (ABA): <b>031100209</b><br>SWIFT code: <b>CITIUS33</b><br>Account number: <b>70588960002480196</b><br>Account type: <b>Checking</b><br>Beneficiary name: <b>HIDE CRAFT</b></p></div></div></section>
+
+<section class="pg" id="p-contact"><div class="wrap"><h2>Contact us</h2><p class="sub">Questions, custom orders or payment details? We reply fast.</p>
+<div class="two"><div class="box">
+<form id="cf"><label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Message<textarea name="message" rows="5" required></textarea></label>
+<button class="btn" type="submit">Send message</button> <span id="cfm" class="note"></span></form></div>
+<div class="box"><h3>Get in touch</h3><p>📧 <a href="mailto:info@hideandcrafts.com">info@hideandcrafts.com</a><br>📞 <a href="tel:+923375825391">+92 337 5825391</a> (also WhatsApp)<br>📍 Main Daska Road, Sialkot<br>📍 Sub-office: Defence Road, Rawalpindi</p>
+<a class="btn wa" id="waContact" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+<div class="box" style="margin-top:24px;padding:0;overflow:hidden"><iframe id="map" title="Map" width="100%" height="360" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
+
+<section class="pg" id="p-cart"><div class="wrap txt"><h2>Your cart</h2><div id="cartBox"></div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div><h3>HIDE &amp; CRAFT</h3><p>Handcrafted with Passion, Made to Last. Genuine leather jackets from Sialkot, Pakistan.</p></div>
+<div><h3>Shop</h3><div id="fcats"></div></div>
+<div><h3>Info</h3><a href="#about">About</a><a href="#shipping">Shipping policy</a><a href="#returns">Return policy</a><a href="#custom">Order making policy</a><a href="#payments">Payments</a><a href="#contact">Contact</a></div>
+<div><h3>Follow us</h3><a href="https://www.facebook.com/profile.php?id=61590935702614" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/hidencrafts/" target="_blank" rel="noopener">Instagram</a><a href="https://www.pinterest.com/hidencrafts/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.youtube.com/@HidenCrafts" target="_blank" rel="noopener">YouTube</a>
+<p style="margin-top:10px">info@hideandcrafts.com<br>+92 337 5825391</p></div>
+</div><div class="wrap" style="display:block;margin-top:24px;font-size:13px">&copy; <span id="yr"></span> HIDE &amp; CRAFT. All rights reserved.</div></footer>
+
+<a class="fab" id="waFab" target="_blank" rel="noopener">💬 WhatsApp</a>
+<div id="modal" role="dialog" aria-modal="true"><div class="mb" id="mb"></div></div>
+
+<script>
+/* ========== EDIT THIS BLOCK ========== */
+const PHONE = "923375825391";            // WhatsApp number, no + or 00
+const EMAIL = "info@hideandcrafts.com";
+const FORMSPREE_ID = "";                 // optional: paste your Formspree form id so the contact form sends by itself
+const HERO_IMAGE = "";                   // e.g. "images/hero.jpg"
+const GALLERY = [];                      // e.g. ["images/g1.jpg","images/g2.jpg"]  (leave [] for placeholders)
+
+// Category order = order shown on the site (superhero and Indian first)
+const CATEGORIES = ["Superhero Costumes","Superhero Jackets","Indian Embroidered Leather Jackets","Motorbike Jackets Men","Motorbike Jackets Women","Fashion Sheepskin Men","Fashion Sheepskin Women","Motorbike Suits Men","Accessories"];
+
+// Default size chart (inches). Change numbers to your real measurements.
+const SIZE_CHART = {head:["Size","Chest","Waist","Hips","Shoulder","Sleeve"],rows:[["XS","32-34","26-28","32-34","16-17","24-25"],["S","34-36","28-30","34-36","17-18","25-26"],["M","38-40","32-34","38-40","18-19","26-27"],["L","42-44","36-38","42-44","19-20","27-28"],["XL","46-48","40-42","46-48","20-21","28-29"],["XXL","50-52","44-46","50-52","21-22","29-30"],["3XL","54-56","48-50","54-56","22-23","30-31"],["4XL","58-60","52-54","58-60","23-24","31-32"],["5XL","62-64","56-58","62-64","24-25","32-33"]]};
+const SIZES = ["XS","S","M","L","XL","XXL","3XL","4XL","5XL"];
+const WOMEN_CHART = {head:["Size","US Size","Bust","Waist","Hips","Shoulder","Sleeve"],rows:[["XS","0-2","32-34","24-26","34-36","14.5-15","23.5-24.5"],["S","4-6","34-36","26-28","36-38","15-15.5","24-25"],["M","8-10","36-38","28-30","38-40","15.5-16","24.5-25.5"],["L","12-14","38-40","30-32","40-42","16-16.5","25-26"],["XL","16-18","40-42","32-34","42-44","16.5-17","25.5-26.5"],["XXL","20-22","42-44","34-36","44-46","17-17.5","26-27"],["3XL","24-26","44-46","36-38","46-48","17.5-18","26.5-27.5"],["4XL","28","46-48","38-40","48-50","18-18.5","27-28"],["5XL","30","48-50","40-42","50-52","18.5-19","27.5-28.5"]]};
+
+// ADD PRODUCTS HERE. Copy one block, change the text. "cat" must match a category name above.
+// images: up to 5 or more files. Put photos in an "images" folder and list the paths.
+const PRODUCTS = [
+ {cat:"Superhero Jackets",title:"SuperHero Inspired Leather Jacket",price:222,desc:"Handcrafted genuine leather jacket in a bold superhero-inspired design. Navy blue leather body with a white star on the chest, padded white and burgundy stripes on the torso, burgundy chevron panels on the sleeves, stand collar, front zip and zippered cuffs with snap tabs. Made fresh to order. Custom size and colour options available on request.",images:["images/HC-SHJ_24.jpeg","images/HC-SHJ_23.jpeg"],sizes:SIZES}
+];
+/* ========== END OF EDIT BLOCK ========== */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t||"Hello HIDE & CRAFT, I have a question.");
+const ph=t=>"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#ece8e0"/><text x="200" y="255" font-family="sans-serif" font-size="20" fill="#8b857a" text-anchor="middle">'+(t||"Add photo")+'</text></svg>');
+const pics=p=>p.images&&p.images.length?p.images:[ph()];
+let cart=[];try{cart=JSON.parse(sessionStorage.getItem("hc")||"[]")}catch(e){}
+const save=()=>{try{sessionStorage.setItem("hc",JSON.stringify(cart))}catch(e){}renderNav()};
+const NAV=[["home","Home"],["shop","Shop"],["gallery","Gallery"],["about","About"],["shipping","Shipping"],["returns","Returns"],["custom","Custom orders"],["payments","Payments"],["contact","Contact"]];
+function renderNav(){const n=cart.reduce((a,c)=>a+c.qty,0);$("#nav").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join("")+`<a class="cartb" href="#cart">Cart (${n})</a>`;mark()}
+function mark(){const k=(location.hash.slice(1)||"home").split("-")[0];$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k))}
+function card(p){const i=PRODUCTS.indexOf(p);return `<button class="card" data-i="${i}"><img src="${pics(p)[0]}" alt="${p.title}" loading="lazy"><div class="t"><h3>${p.title}</h3><span class="price">$${p.price} USD</span></div></button>`}
+function shop(ci){ci=ci==null?-1:+ci;$("#chips").innerHTML=`<button class="chip ${ci<0?"on":""}" data-c="-1">All</button>`+CATEGORIES.map((c,i)=>`<button class="chip ${ci===i?"on":""}" data-c="${i}">${c}</button>`).join("");
+ const list=PRODUCTS.filter(p=>ci<0||p.cat===CATEGORIES[ci]);
+ $("#shopGrid").innerHTML=list.length?list.map(card).join(""):'<p class="sub">New styles coming soon. Message us on WhatsApp for custom orders.</p>'}
+function route(){const h=location.hash.slice(1)||"home",[k,a]=h.split("-");const id=document.getElementById("p-"+k)?k:"home";
+ $$("section.pg").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));
+ if(id==="shop")shop(a);if(id==="cart")renderCart();
+ if(id==="contact"&&!$("#map").src)$("#map").src="https://maps.google.com/maps?q=Main+Daska+Road+Sialkot+Pakistan&output=embed";
+ mark();scrollTo(0,0)}
+function open_(i){const p=PRODUCTS[i],im=pics(p);let sz=p.sizes&&p.sizes[0];
+ $("#mb").innerHTML=`<button class="x" aria-label="Close" onclick="closeM()">&times;</button>
+ <div><img class="big" id="big" src="${im[0]}" alt="${p.title}"><div class="th">${im.map((s,j)=>`<img src="${s}" alt="Photo ${j+1}" class="${j?"":"on"}" data-s="${s}">`).join("")}</div></div>
+ <div><h2 style="font-size:28px">${p.title}</h2><p class="price" style="font-size:24px;margin:6px 0 12px">$${p.price} USD</p><p>${p.desc}</p>
+ <p style="margin-top:14px"><label>Select size</label></p><div class="sizes">${(p.sizes||[]).map((s,j)=>`<button class="sz ${j?"":"on"}" data-z="${s}">${s}</button>`).join("")}</div>
+ <p><a href="#" id="scl">View size chart</a></p><div id="sct" style="display:none">${chart(p)}</div>
+ <p style="margin-top:12px"><label>Quantity<input type="number" id="qty" min="1" value="1" style="width:90px"></label></p>
+ <button class="btn" id="add">Add to cart</button> <a class="btn wa" id="wao" target="_blank" rel="noopener">Order on WhatsApp</a>
+ <p class="note" style="margin-top:12px">Free delivery to the USA. Made fresh in 7-10 working days. Custom options on request.</p></div>`;
+ const upd=()=>{$("#wao").href=wa(`Hello HIDE & CRAFT, I want to order: ${p.title}, size ${sz}, qty ${$("#qty").value}, $${p.price} USD each.`)};upd();
+ $("#mb").onclick=e=>{const t=e.target;
+  if(t.dataset.s){$("#big").src=t.dataset.s;$$(".th img").forEach(x=>x.classList.toggle("on",x===t))}
+  if(t.dataset.z){sz=t.dataset.z;$$(".sz").forEach(x=>x.classList.toggle("on",x===t));upd()}
+  if(t.id==="scl"){e.preventDefault();const b=$("#sct");b.style.display=b.style.display==="none"?"block":"none"}
+  if(t.id==="add"){const q=Math.max(1,+$("#qty").value||1),f=cart.find(c=>c.i===i&&c.size===sz);f?f.qty+=q:cart.push({i,size:sz,qty:q});save();closeM();location.hash="cart"}};
+ $("#qty").oninput=upd;$("#modal").classList.add("on")}
+function chart(p){const c=p.chart;if(typeof c==="string")return `<img src="${c}" alt="Size chart">`;const C=c||SIZE_CHART;return `<table><tr>${C.head.map(h=>`<th>${h}</th>`).join("")}</tr>${C.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table><p class="note">Measurements in inches. Need a custom size? Message us.</p>`}function renderCart(){const b=$("#cartBox");if(!cart.length){b.innerHTML='<p>Your cart is empty.</p><a class="btn" href="#shop">Continue shopping</a>';return}
+ let tot=0;const rows=cart.map((c,n)=>{const p=PRODUCTS[c.i];tot+=p.price*c.qty;return `<tr><td style="text-align:left">${p.title}</td><td>${c.size}</td><td>${c.qty}</td><td>$${p.price*c.qty}</td><td><button class="chip" data-r="${n}">Remove</button></td></tr>`}).join("");
+ const msg=`Hello HIDE & CRAFT, I want to order:\n`+cart.map(c=>`- ${PRODUCTS[c.i].title}, size ${c.size}, qty ${c.qty}`).join("\n")+`\nTotal: $${tot} USD`;
+ b.innerHTML=`<table><tr><th>Item</th><th>Size</th><th>Qty</th><th>Price</th><th></th></tr>${rows}</table><p style="font-size:20px;margin:10px 0"><b>Total: $${tot} USD</b> (free delivery to the USA)</p>
+ <p>Send your order to us and we will confirm the details. You then pay by bank transfer or Payoneer (<a href="#payments">payment details</a>).</p>
+ <a class="btn wa" target="_blank" rel="noopener" href="${wa(msg)}">Send order on WhatsApp</a> <a class="btn alt" href="mailto:${EMAIL}?subject=${encodeURIComponent("New order")}&body=${encodeURIComponent(msg)}">Send order by email</a>`;
+ b.onclick=e=>{if(e.target.dataset.r!=null){cart.splice(+e.target.dataset.r,1);save();renderCart()}}}
+document.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open_(+c.dataset.i);const h=e.target.closest(".chip[data-c]");if(h)shop(h.dataset.c);if(e.target.id==="modal")closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+$("#cf").onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),m=$("#cfm");
+ if(FORMSPREE_ID){try{const r=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});if(r.ok){m.textContent="Thank you! We will reply soon.";f.reset();return}}catch(x){}m.textContent="Could not send. Please email us directly.";return}
+ location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Website message from "+d.name)}&body=${encodeURIComponent(d.message+"\n\nFrom: "+d.name+" ("+d.email+")")}`};
+$("#waFab").href=wa();$("#waContact").href=wa();$("#waCustom").href=wa("Hello HIDE & CRAFT, I want a custom order.");$("#yr").textContent=new Date().getFullYear();
+$("#homeCats").innerHTML=CATEGORIES.map((c,i)=>`<a href="#shop-${i}">${c}</a>`).join("");
+$("#fcats").innerHTML=CATEGORIES.map((c,i)=>`<a href="#shop-${i}">${c}</a>`).join("");
+$("#featured").innerHTML=PRODUCTS.slice(0,4).map(card).join("");
+$("#gal").innerHTML=(GALLERY.length?GALLERY:[1,2,3,4,5,6,7,8].map(()=>ph("Gallery photo"))).map(s=>`<img src="${s}" alt="HIDE &amp; CRAFT gallery photo" loading="lazy">`).join("");
+if(HERO_IMAGE){$("#heroPic").style.backgroundImage=`url(${HERO_IMAGE})`;$("#heroPic").textContent=""}
+addEventListener("hashchange",route);renderNav();route();
+</script>
+</body>
+</html>
