@@ -212,7 +212,7 @@ function open_(i){const p=PRODUCTS[i],im=pics(p);let sz=p.sizes&&p.sizes[0];
   if(t.id==="scl"){e.preventDefault();const b=$("#sct");b.style.display=b.style.display==="none"?"block":"none"}
   if(t.id==="add"){const q=Math.max(1,+$("#qty").value||1),f=cart.find(c=>c.i===i&&c.size===sz);f?f.qty+=q:cart.push({i,size:sz,qty:q});save();closeM();location.hash="cart"}};
  $("#qty").oninput=upd;$("#modal").classList.add("on")}
-function chart(p){const c=p.chart;if(typeof c==="string")return `<img src="${c}" alt="Size chart">`;const C=c||SIZE_CHART;return `<table><tr>${C.head.map(h=>`<th>${h}</th>`).join("")}</tr>${C.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table><p class="note">Measurements in inches. Need a custom size? Message us.</p>`}
+function chart(p){const c=p.chart||"/images/size-guide.png";if(typeof c==="string")return `<img src="${c}" alt="Size chart">`;const C=c||SIZE_CHART;return `<table><tr>${C.head.map(h=>`<th>${h}</th>`).join("")}</tr>${C.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table><p class="note">Measurements in inches. Need a custom size? Message us.</p>`}
 function closeM(){$("#modal").classList.remove("on")}
 function renderCart(){const b=$("#cartBox");if(!cart.length){b.innerHTML='<p>Your cart is empty.</p><a class="btn" href="#shop">Continue shopping</a>';return}
  let tot=0;const rows=cart.map((c,n)=>{const p=PRODUCTS[c.i];tot+=p.price*c.qty;return `<tr><td style="text-align:left">${p.title}</td><td>${c.size}</td><td>${c.qty}</td><td>$${p.price*c.qty}</td><td><button class="chip" data-r="${n}">Remove</button></td></tr>`}).join("");
