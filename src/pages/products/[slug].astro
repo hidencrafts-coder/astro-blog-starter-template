@@ -1,0 +1,73 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import products from '../../data/products.json';
+import { orderUrl } from '../../products-config';
+
+export function getStaticPaths() {
+	return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: p.currency, maximumFractionDigits: 0 }).format(p.price);
+const href = orderUrl(p.name, p.price, p.currency);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={p.name} description={p.short} image={p.images[0]} />
+		<style>
+			main { width: 1000px; max-width: calc(100% - 2em); }
+			.wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+			@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } }
+			#main-img { width: 100%; border-radius: 12px; display: block; }
+			.thumbs { display: flex; gap: .6rem; margin-top: .75rem; }
+			.thumbs img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
+			.thumbs img.on { border-color: #8a1c2b; }
+			.cat { font-size: .8rem; color: #8a1c2b; text-transform: uppercase; letter-spacing: .05em; }
+			h1 { margin: .3rem 0 .5rem; font-size: 1.8rem; }
+			.price { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+			.btn { display: inline-block; background: #8a1c2b; color: #fff; padding: .9rem 1.8rem; border-radius: 8px;
+				text-decoration: none; font-weight: 600; margin: 1rem 0 1.5rem; }
+			ul { padding-left: 1.2rem; line-height: 1.7; }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<a href="/products">&larr; All products</a>
+			<div class="wrap">
+				<div>
+					<img id="main-img" src={p.images[0]} alt={p.name} />
+					<div class="thumbs">
+						{p.images.map((src, i) => (
+							<img src={src} alt={`${p.name} view ${i + 1}`} class={i === 0 ? 'on' : ''} data-src={src} />
+						))}
+					</div>
+				</div>
+				<div>
+					<div class="cat">{p.category}</div>
+					<h1>{p.name}</h1>
+					<div class="price">{price}</div>
+					<p>{p.short}</p>
+					<a class="btn" href={href} target="_blank" rel="noopener">Order now</a>
+					{p.description.map((para) => <p>{para}</p>)}
+					<h3>Details</h3>
+					<ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+				</div>
+			</div>
+		</main>
+		<Footer />
+		<script>
+			const main = document.getElementById('main-img') as HTMLImageElement;
+			document.querySelectorAll<HTMLImageElement>('.thumbs img').forEach((t) =>
+				t.addEventListener('click', () => {
+					main.src = t.dataset.src!;
+					document.querySelectorAll('.thumbs img').forEach((x) => x.classList.remove('on'));
+					t.classList.add('on');
+				}),
+			);
+		</script>
+	</body>
+</html>
