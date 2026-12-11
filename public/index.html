@@ -131,7 +131,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 <p>Thank you for supporting our small business and the craftsmanship behind every piece.</p>
 <a class="btn" href="#shop">Browse jackets</a></div></section>
 
-<section class="pg" id="p-gallery"><div class="wrap"><h2>Photo gallery</h2><p class="sub">A look at our work.</p><div class="gal" id="gal"></div></div></section>
+<section class="pg" id="p-gallery"><div class="wrap"><h2>Gallery</h2><p class="sub">Videos from our workshop and photos of our work.</p><h3 style="margin:24px 0 10px">Videos</h3><div class="vgrid"><figure class="vc"><video controls playsinline preload="none" poster="video/workshop-poster.jpg" aria-label="Shearling-lined leather jacket take shape"><source src="video/workshop.mp4" type="video/mp4"></video><figcaption>Shearling-lined leather jacket take shape</figcaption></figure><figure class="vc"><video controls playsinline preload="none" poster="video/workshop-2-poster.jpg" aria-label="Finishing a shearling-collar jacket"><source src="video/workshop-2.mp4" type="video/mp4"></video><figcaption>Finishing a shearling-collar jacket</figcaption></figure><figure class="vc"><video controls playsinline preload="none" poster="video/black-jacket-poster.jpg" aria-label="Black leather jacket with gold zips and quilted lining"><source src="video/black-jacket.mp4" type="video/mp4"></video><figcaption>Black leather jacket with gold zips and quilted lining</figcaption></figure><figure class="vc"><video controls playsinline preload="none" poster="video/finishing-poster.jpg" aria-label="Spray-finishing a quilted leather jacket"><source src="video/finishing.mp4" type="video/mp4"></video><figcaption>Spray-finishing a quilted leather jacket</figcaption></figure></div><h3 style="margin:34px 0 10px">Photos</h3><div class="gal" id="gal"></div></div></section>
 
 <section class="pg" id="p-shipping"><div class="wrap txt"><h2>Shipping policy</h2>
 <h3>Worldwide delivery</h3><p>We ship to customers all over the world.</p>
@@ -340,7 +340,7 @@ $("#waFab").href=wa();$("#waContact").href=wa();$("#waHome").href=wa();$("#waCus
 $("#homeCats").innerHTML=CATEGORIES.map((c,i)=>`<a href="#shop-${i}">${c}</a>`).join("");
 $("#fcats").innerHTML=CATEGORIES.map((c,i)=>`<a href="#shop-${i}">${c}</a>`).join("");
 $("#featured").innerHTML=PRODUCTS.slice(0,4).map(card).join("");
-$("#gal").innerHTML=(GALLERY.length?GALLERY:[1,2,3,4,5,6,7,8].map(()=>ph("Gallery photo"))).map(s=>`<img src="${s}" alt="HIDE &amp; CRAFT gallery photo" loading="lazy">`).join("");
+{const g=GALLERY.length?GALLERY:[...new Set([HERO_IMAGE,...PRODUCTS.flatMap(p=>p.images||[])])].filter(x=>/^images\//.test(x)&&!/size-guide/.test(x));$("#gal").innerHTML=g.map(s=>`<a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="HIDE &amp; CRAFT leather jacket photo" loading="lazy"></a>`).join("");}
 if(HERO_IMAGE){$("#heroPic").style.backgroundImage=`url(${HERO_IMAGE})`;$("#heroPic").textContent=""}
 addEventListener("hashchange",route);renderNav();route();
 </script>
