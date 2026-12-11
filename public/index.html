@@ -59,7 +59,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}.sub{color:var(--mute);mar
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
 .card:hover{border-color:var(--ink)}
 .card img{aspect-ratio:4/5;width:100%;object-fit:cover;background:var(--soft)}
-.card .t{padding:12px 14px 16px}.card h3{font-size:17px;margin-bottom:4px}.price{font-weight:700;color:var(--brand)}
+.card .t{padding:12px 14px 16px}.card h3{font-size:17px;margin-bottom:4px}.price{font-weight:700;color:var(--brand)}.price .was{color:#8a8f97;font-weight:500;text-decoration:line-through;text-decoration-color:#d80000;text-decoration-thickness:2px;margin-right:8px}.price .now{color:#c40000}#sale{background:#7a0f0f;background:linear-gradient(135deg,#7a0f0f,#b3151a);color:#fff;text-align:center;padding:22px 16px}#sale h2{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:2px}#sale p{max-width:62ch;margin:8px auto 14px}#sale .cd{display:flex;justify-content:center;gap:10px}#sale .cd div{background:rgba(255,255,255,.14);border-radius:10px;min-width:70px;padding:8px 6px}#sale .cd b{display:block;font-size:28px;line-height:1.1}#sale .cd span{font-size:12px;text-transform:uppercase;letter-spacing:1px}#sale a.btn{background:#fff;color:#7a0f0f;margin-top:14px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:30px}
 .cats a{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;text-decoration:none;font:700 18px 'Bricolage Grotesque'}
 .cats a:hover{background:var(--brand);color:#fff}
@@ -100,6 +100,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 <main>
 <section class="pg" id="p-home">
  <img src="/banner.jpg" alt="HIDE &amp; CRAFT" style="width:100%;display:block">
+<div id="sale" style="display:none"><h2>NEW YEAR SALE</h2><p><b>10% OFF every product</b> in our shop. Genuine leather jackets, sheepskin, motorbike gear and more, handcrafted to order. Prices are already reduced. Hurry, the sale ends soon!</p><div class="cd"><div><b id="sd">0</b><span>Days</span></div><div><b id="sh">0</b><span>Hours</span></div><div><b id="sm">0</b><span>Minutes</span></div><div><b id="ss">0</b><span>Seconds</span></div></div><a class="btn" href="#shop">Shop the sale</a></div>
 <div class="hero"><div class="wrap">
 <div><h1>Handcrafted with Passion, Made to Last</h1>
 <p>Premium genuine leather jackets and custom apparel, made fresh for you in Pakistan. Timeless design, quality hides and careful craftsmanship, delivered worldwide.</p>
@@ -287,7 +288,14 @@ const save=()=>{try{sessionStorage.setItem("hc",JSON.stringify(cart))}catch(e){}
 const NAV=[["home","Home"],["shop","Shop"],["gallery","Gallery"],["about","About"],["shipping","Shipping"],["returns","Returns"],["custom","Custom orders"],["payments","Payments"],["contact","Contact"]];
 function renderNav(){const n=cart.reduce((a,c)=>a+c.qty,0);$("#nav").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join("")+`<a class="cartb" href="#cart">Cart (${n})</a>`;mark()}
 function mark(){const k=(location.hash.slice(1)||"home").split("-")[0];$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k))}
-function card(p){const i=PRODUCTS.indexOf(p);return `<button class="card" data-i="${i}"><img src="${pics(p)[0]}" alt="${p.title}" loading="lazy"><div class="t"><h3>${p.title}</h3><span class="price">$${p.price} USD</span></div></button>`}
+const SALE_PCT=10, SALE_END=new Date("2027-01-10T23:59:59+05:00").getTime();
+const saleOn=()=>Date.now()<SALE_END;
+const r2=n=>Math.round(n*100)/100, fm=n=>Number.isInteger(n)?String(n):n.toFixed(2);
+const sp=p=>saleOn()?r2(p.price*(100-SALE_PCT)/100):p.price;
+const pr=p=>saleOn()?`<span class="was">$${fm(p.price)}</span><span class="now">$${fm(sp(p))} USD</span>`:`$${fm(p.price)} USD`;
+function saleTick(){const el=document.getElementById("sale");if(!el)return;const d=SALE_END-Date.now();if(d<=0){el.style.display="none";return}el.style.display="block";const t=Math.floor(d/1000);document.getElementById("sd").textContent=Math.floor(t/86400);document.getElementById("sh").textContent=String(Math.floor(t%86400/3600)).padStart(2,"0");document.getElementById("sm").textContent=String(Math.floor(t%3600/60)).padStart(2,"0");document.getElementById("ss").textContent=String(t%60).padStart(2,"0")}
+saleTick();setInterval(saleTick,1000);
+function card(p){const i=PRODUCTS.indexOf(p);return `<button class="card" data-i="${i}"><img src="${pics(p)[0]}" alt="${p.title}" loading="lazy"><div class="t"><h3>${p.title}</h3><span class="price">${pr(p)}</span></div></button>`}
 function shop(ci){ci=ci==null?-1:+ci;$("#chips").innerHTML=`<button class="chip ${ci<0?"on":""}" data-c="-1">All</button>`+CATEGORIES.map((c,i)=>`<button class="chip ${ci===i?"on":""}" data-c="${i}">${c}</button>`).join("");
  const list=PRODUCTS.filter(p=>ci<0||p.cat===CATEGORIES[ci]);
  $("#shopGrid").innerHTML=list.length?list.map(card).join(""):'<p class="sub">New styles coming soon. Message us on WhatsApp for custom orders.</p>'}
@@ -299,13 +307,13 @@ function route(){const h=location.hash.slice(1)||"home",[k,a]=h.split("-");const
 function open_(i){const p=PRODUCTS[i],im=pics(p);let sz=p.sizes&&p.sizes[0];
  $("#mb").innerHTML=`<button class="x" aria-label="Close" onclick="closeM()">&times;</button>
  <div><img class="big" id="big" src="${im[0]}" alt="${p.title}"><div class="th">${im.map((s,j)=>`<img src="${s}" alt="Photo ${j+1}" class="${j?"":"on"}" data-s="${s}">`).join("")}</div></div>
- <div><h2 style="font-size:28px">${p.title}</h2><p class="price" style="font-size:24px;margin:6px 0 12px">$${p.price} USD</p><p>${p.desc}</p>
+ <div><h2 style="font-size:28px">${p.title}</h2><p class="price" style="font-size:24px;margin:6px 0 12px">${pr(p)}</p><p>${p.desc}</p>
  <p style="margin-top:14px"><label>Select size</label></p><div class="sizes">${(p.sizes||[]).map((s,j)=>`<button class="sz ${j?"":"on"}" data-z="${s}">${s}</button>`).join("")}</div>
  <p><a href="#" id="scl">View size chart</a></p><div id="sct" style="display:none">${chart(p)}</div>
  <p style="margin-top:12px"><label>Quantity<input type="number" id="qty" min="1" value="1" style="width:90px"></label></p>
  <button class="btn" id="add">Add to cart</button> <a class="btn wa" id="wao" target="_blank" rel="noopener">Order on WhatsApp</a>
  <p class="note" style="margin-top:12px">Free delivery to the USA. Made fresh in 7-10 working days. Custom options on request.</p></div>`;
- const upd=()=>{$("#wao").href=wa(`Hello HIDE & CRAFT, I want to order: ${p.title}, size ${sz}, qty ${$("#qty").value}, $${p.price} USD each.`)};upd();
+ const upd=()=>{$("#wao").href=wa(`Hello HIDE & CRAFT, I want to order: ${p.title}, size ${sz}, qty ${$("#qty").value}, $${fm(sp(p))} USD each${saleOn()?" (NEW YEAR SALE, 10% off)":""}.`)};upd();
  $("#mb").onclick=e=>{const t=e.target;
   if(t.dataset.s){$("#big").src=t.dataset.s;$$(".th img").forEach(x=>x.classList.toggle("on",x===t))}
   if(t.dataset.z){sz=t.dataset.z;$$(".sz").forEach(x=>x.classList.toggle("on",x===t));upd()}
@@ -315,9 +323,9 @@ function open_(i){const p=PRODUCTS[i],im=pics(p);let sz=p.sizes&&p.sizes[0];
 function chart(p){return `<a href="images/size-guide.jpg" target="_blank" rel="noopener"><img src="images/size-guide.jpg" alt="Hide & Craft size guide" style="width:100%;height:auto;border-radius:8px"></a><p class="note">Tap the chart to open it full size. Measurements in inches. Need a custom size? Message us on WhatsApp.</p>`}
 function closeM(){$("#modal").classList.remove("on")}
 function renderCart(){const b=$("#cartBox");if(!cart.length){b.innerHTML='<p>Your cart is empty.</p><a class="btn" href="#shop">Continue shopping</a>';return}
- let tot=0;const rows=cart.map((c,n)=>{const p=PRODUCTS[c.i];tot+=p.price*c.qty;return `<tr><td style="text-align:left">${p.title}</td><td>${c.size}</td><td>${c.qty}</td><td>$${p.price*c.qty}</td><td><button class="chip" data-r="${n}">Remove</button></td></tr>`}).join("");
- const msg=`Hello HIDE & CRAFT, I want to order:\n`+cart.map(c=>`- ${PRODUCTS[c.i].title}, size ${c.size}, qty ${c.qty}`).join("\n")+`\nTotal: $${tot} USD`;
- b.innerHTML=`<table><tr><th>Item</th><th>Size</th><th>Qty</th><th>Price</th><th></th></tr>${rows}</table><p style="font-size:20px;margin:10px 0"><b>Total: $${tot} USD</b> (free delivery to the USA)</p>
+ let tot=0;const rows=cart.map((c,n)=>{const p=PRODUCTS[c.i];tot=r2(tot+sp(p)*c.qty);return `<tr><td style="text-align:left">${p.title}</td><td>${c.size}</td><td>${c.qty}</td><td>$${fm(r2(sp(p)*c.qty))}</td><td><button class="chip" data-r="${n}">Remove</button></td></tr>`}).join("");
+ const msg=`Hello HIDE & CRAFT, I want to order:\n`+cart.map(c=>`- ${PRODUCTS[c.i].title}, size ${c.size}, qty ${c.qty}`).join("\n")+`\nTotal: $${fm(tot)} USD${saleOn()?" (NEW YEAR SALE 10% off applied)":""}`;
+ b.innerHTML=`<table><tr><th>Item</th><th>Size</th><th>Qty</th><th>Price</th><th></th></tr>${rows}</table><p style="font-size:20px;margin:10px 0"><b>Total: $${fm(tot)} USD</b> (free delivery to the USA)</p>
  <p>Send your order to us and we will confirm the details. You then pay by bank transfer or Payoneer (<a href="#payments">payment details</a>).</p>
  <a class="btn wa" target="_blank" rel="noopener" href="${wa(msg)}">Send order on WhatsApp</a> <a class="btn alt" href="mailto:${EMAIL}?subject=${encodeURIComponent("New order")}&body=${encodeURIComponent(msg)}">Send order by email</a>`;
  b.onclick=e=>{if(e.target.dataset.r!=null){cart.splice(+e.target.dataset.r,1);save();renderCart()}}}
