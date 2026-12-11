@@ -25,14 +25,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfaf8;--card:#fff;--ink:#17191d;--mute:#5d636c;--line:#e6e3dd;--brand:#1f3d36;--tan:#b9772f;--soft:#f1eee8;--r:12px}
+:root{--bg:#faf7f1;--card:#fffdfa;--ink:#2b2520;--mute:#6b6157;--line:#e4d9c6;--brand:#8a6a43;--tan:#b9772f;--soft:#efe5d3;--r:12px}
 *{box-sizing:border-box;margin:0}
 body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.15}
 a{color:inherit}img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--tan);outline-offset:2px}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}
-.top{background:var(--brand);color:#fff;text-align:center;font-size:14px;padding:7px 10px}
+.top{background:#e9dcc3;color:#3a3028;text-align:center;font-size:14px;padding:7px 10px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
 .logo{font-size:24px;font-weight:800;text-decoration:none;letter-spacing:.5px}
@@ -42,12 +42,12 @@ nav a{padding:8px 11px;border-radius:8px;text-decoration:none;font-weight:500;fo
 nav a:hover,nav a.on{background:var(--soft)}
 .cartb{background:var(--brand);color:#fff!important}
 .btn{display:inline-block;border:0;cursor:pointer;background:var(--brand);color:#fff;padding:12px 22px;border-radius:999px;font:600 15px Inter;text-decoration:none}
-.btn:hover{filter:brightness(1.15)}.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}.btn.wa{background:#1a9e53}
-.hero{background:linear-gradient(120deg,#17261f,#2c1f14);color:#fff;padding:72px 0}
+.btn:hover{filter:brightness(1.15)}.btn.alt{background:#fffdfa;color:var(--ink);border:1px solid var(--ink)}.btn.wa{background:#1a9e53}
+.hero{background:linear-gradient(120deg,#f1e7d3,#e3d3b6);color:var(--ink);padding:72px 0}
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
 .hero h1{font-size:clamp(34px,5vw,58px);font-weight:800}
-.hero p{color:#e5e0d6;margin:16px 0 24px;max-width:56ch}
-.hero .pic{aspect-ratio:4/5;border-radius:var(--r);background:#ffffff14 center/cover;border:1px solid #ffffff30;display:grid;place-items:center;color:#ffffff90;text-align:center;padding:20px}
+.hero p{color:#5a4f43;margin:16px 0 24px;max-width:56ch}
+.hero .pic{aspect-ratio:4/5;border-radius:var(--r);background:#ffffff66 center/cover;border:1px solid #d8c8aa;display:grid;place-items:center;color:#6b6157;text-align:center;padding:20px}
 .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:-28px auto 0;position:relative}
 .perks div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-weight:500}
 section.pg{display:none;padding:44px 0 70px}section.pg.on{display:block}
@@ -69,9 +69,9 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}.sub{color:var(--mute);mar
 input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfcac1;border-radius:8px;font:inherit;background:#fff;margin:4px 0 12px}
 label{font-weight:600;font-size:14px}
 .gal{columns:4 220px;column-gap:14px}.gal img{margin-bottom:14px;border-radius:10px;width:100%}
-footer{background:#14161a;color:#c9ccd1;padding:44px 0 90px;font-size:15px}
+footer{background:#e9dfcb;color:#5a5046;padding:44px 0 90px;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px}
-footer h3{color:#fff;font-size:17px;margin-bottom:10px}footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{color:#fff}
+footer h3{color:#2b2520;font-size:17px;margin-bottom:10px}footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{color:#8a6a43}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30;background:#1a9e53;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 6px 20px #0004}
 #modal{position:fixed;inset:0;background:#000a;z-index:40;display:none;overflow:auto;padding:20px}
 #modal.on{display:block}
@@ -104,7 +104,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 <div class="hero"><div class="wrap">
 <div><h1>Handcrafted with Passion, Made to Last</h1>
 <p>Premium genuine leather jackets and custom apparel, made fresh for you in Pakistan. Timeless design, quality hides and careful craftsmanship, delivered worldwide.</p>
-<a class="btn" href="#shop">Shop the collection</a> <a class="btn alt" href="#custom" style="background:transparent;color:#fff;border-color:#fff">Order a custom piece</a></div>
+<a class="btn" href="#shop">Shop the collection</a> <a class="btn alt" href="#custom" style="background:transparent;color:var(--ink);border-color:var(--ink)">Order a custom piece</a></div>
 <div class="pic" id="heroPic">Add a hero photo: put hero.jpg in the images folder and set HERO_IMAGE in the code</div>
 </div></div>
 <div class="wrap"><div class="perks"><div>🌎 International shipping available</div><div>🇺🇸 Free delivery to the USA</div><div>🎁 Perfect for gifting</div><div>✨ Custom options on selected products</div></div>
