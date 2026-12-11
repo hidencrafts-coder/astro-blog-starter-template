@@ -167,7 +167,7 @@ const CATEGORIES = ["Superhero Costumes","Superhero Jackets","Indian Embroidered
 
 // Default size chart (inches). Change numbers to your real measurements.
 const SIZE_CHART = {head:["Size","Chest","Shoulder","Sleeve","Length"],rows:[["XS",36,16,24,25],["S",38,17,24.5,26],["M",40,18,25,27],["L",42,19,25.5,28],["XL",44,20,26,29],["XXL",46,21,26.5,30],["3XL",48,22,27,31]]};
-const SIZES = ["XS","S","M","L","XL","XXL","3XL"];
+const SIZES = ["XS","S","M","L","XL","2XL","3XL"];
 
 // ADD PRODUCTS HERE. Copy one block, change the text. "cat" must match a category name above.
 // images: up to 5 or more files. Put photos in an "images" folder and list the paths.
@@ -283,7 +283,7 @@ function open_(i){const p=PRODUCTS[i],im=pics(p);let sz=p.sizes&&p.sizes[0];
   if(t.id==="scl"){e.preventDefault();const b=$("#sct");b.style.display=b.style.display==="none"?"block":"none"}
   if(t.id==="add"){const q=Math.max(1,+$("#qty").value||1),f=cart.find(c=>c.i===i&&c.size===sz);f?f.qty+=q:cart.push({i,size:sz,qty:q});save();closeM();location.hash="cart"}};
  $("#qty").oninput=upd;$("#modal").classList.add("on")}
-function chart(p){const c=p.chart;if(typeof c==="string")return `<img src="${c}" alt="Size chart">`;const C=c||SIZE_CHART;return `<table><tr>${C.head.map(h=>`<th>${h}</th>`).join("")}</tr>${C.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table><p class="note">Measurements in inches. Need a custom size? Message us.</p>`}
+function chart(p){return `<a href="images/size-guide.jpg" target="_blank" rel="noopener"><img src="images/size-guide.jpg" alt="Hide & Craft size guide" style="width:100%;height:auto;border-radius:8px"></a><p class="note">Tap the chart to open it full size. Measurements in inches. Need a custom size? Message us on WhatsApp.</p>`}
 function closeM(){$("#modal").classList.remove("on")}
 function renderCart(){const b=$("#cartBox");if(!cart.length){b.innerHTML='<p>Your cart is empty.</p><a class="btn" href="#shop">Continue shopping</a>';return}
  let tot=0;const rows=cart.map((c,n)=>{const p=PRODUCTS[c.i];tot+=p.price*c.qty;return `<tr><td style="text-align:left">${p.title}</td><td>${c.size}</td><td>${c.qty}</td><td>$${p.price*c.qty}</td><td><button class="chip" data-r="${n}">Remove</button></td></tr>`}).join("");
