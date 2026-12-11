@@ -83,9 +83,11 @@ footer h3{color:#fff;font-size:17px;margin-bottom:10px}footer a{display:block;te
 .sz{border:1px solid #bdb8ae;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font:600 14px Inter}.sz.on{background:var(--ink);color:#fff}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{border:1px solid var(--line);padding:6px 8px;text-align:center}th{background:var(--soft)}
 .note{font-size:13px;color:var(--mute)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:6px}.vc{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.vc video{width:100%;aspect-ratio:9/12;object-fit:cover;background:#000;display:block}.vc figcaption{padding:10px 12px;font-size:14px;color:var(--mute)}
+
 .cform label{display:block;font-weight:600;font-size:14px}.cform .req{color:#c0392b}.cform .ag{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:4px 0 14px}.cform .ag input{width:auto;margin:3px 0 0}.cform .btn{width:100%;display:flex;gap:8px;align-items:center;justify-content:center;border:0;cursor:pointer}.cform .cfm{display:block;margin-top:10px;text-align:center}
 
-@media(max-width:760px){#homeVideo{grid-template-columns:1fr!important}.hero .wrap,.two,.mb{grid-template-columns:1fr}.hero .pic{display:none}nav{margin:0}}
+@media(max-width:760px){.hero .wrap,.two,.mb{grid-template-columns:1fr}.hero .pic{display:none}nav{margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -108,9 +110,9 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 <div class="txt" style="margin-top:44px;max-width:860px"><h2>Welcome to our shop!</h2>
 <p>Discover unique, thoughtfully handmade products created with care, quality, and attention to detail. Whether you're shopping for yourself or looking for a special gift, you'll find something worth taking home.</p>
 <p>Explore our latest collection and find your favorite today. Add it to your cart and place your order with confidence. Thank you for supporting our small business!</p></div>
-<div id="homeVideo" style="margin-top:50px;display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:32px;align-items:center">
-<video controls playsinline preload="metadata" poster="video/workshop-poster.jpg" style="width:100%;border-radius:12px;background:#000;max-height:80vh" aria-label="Inside the Hide &amp; Craft workshop"><source src="video/workshop.mp4" type="video/mp4"></video>
-<div class="txt"><h2>Made by hand, in our workshop</h2><p>Every Hide &amp; Craft jacket is cut, stitched and finished by skilled craftsmen in Sialkot, Pakistan. Watch a shearling-lined leather jacket take shape: real hides, soft sheepskin lining and careful handwork on every seam.</p><p>Want something made your way? <a href="#custom">Order a custom piece</a> or <a href="#contact">message us</a>.</p></div></div>
+<div id="homeVideo" style="margin-top:50px"><h2>Made by hand, in our workshop</h2>
+<p class="sub" style="max-width:70ch">Every Hide &amp; Craft jacket is cut, stitched and finished by skilled craftsmen in Sialkot, Pakistan. Watch our jackets being made: real hides, soft sheepskin lining and careful handwork on every seam. Want something made your way? <a href="#custom">Order a custom piece</a> or <a href="#contact">message us</a>.</p>
+<div class="vgrid"><figure class="vc"><video controls playsinline preload="none" poster="video/workshop-poster.jpg" aria-label="Shearling-lined leather jacket take shape"><source src="video/workshop.mp4" type="video/mp4"></video><figcaption>Shearling-lined leather jacket take shape</figcaption></figure><figure class="vc"><video controls playsinline preload="none" poster="video/workshop-2-poster.jpg" aria-label="Finishing a shearling-collar jacket"><source src="video/workshop-2.mp4" type="video/mp4"></video><figcaption>Finishing a shearling-collar jacket</figcaption></figure><figure class="vc"><video controls playsinline preload="none" poster="video/black-jacket-poster.jpg" aria-label="Black leather jacket with gold zips and quilted lining"><source src="video/black-jacket.mp4" type="video/mp4"></video><figcaption>Black leather jacket with gold zips and quilted lining</figcaption></figure><figure class="vc"><video controls playsinline preload="none" poster="video/finishing-poster.jpg" aria-label="Spray-finishing a quilted leather jacket"><source src="video/finishing.mp4" type="video/mp4"></video><figcaption>Spray-finishing a quilted leather jacket</figcaption></figure></div></div>
 <h2 style="margin-top:40px">Shop by category</h2><div class="cats" id="homeCats"></div>
 <h2 style="margin-top:50px">Featured pieces</h2><div class="grid" id="featured" style="margin-top:14px"></div>
 <div id="homeContact" style="margin-top:56px"><h2>Contact us</h2><p class="sub">Have a question or need assistance? Send us a message and we'll get back to you within 24 hours.</p>
