@@ -163,6 +163,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 /* ========== EDIT THIS BLOCK ========== */
 const PHONE = "923375825391";            // WhatsApp number, no + or 00
 const EMAIL = "info@hideandcrafts.com";
+const WEB3FORMS_KEY = "";                // paste your free Web3Forms access key here (web3forms.com) so messages arrive in your inbox
 const FORMSPREE_ID = "";                 // optional: paste your Formspree form id so the contact form sends by itself
 const HERO_IMAGE = "images/hero.jpg";                   // e.g. "images/hero.jpg"
 const GALLERY = [];                      // e.g. ["images/g1.jpg","images/g2.jpg"]  (leave [] for placeholders)
@@ -300,6 +301,7 @@ function renderCart(){const b=$("#cartBox");if(!cart.length){b.innerHTML='<p>You
 document.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open_(+c.dataset.i);const h=e.target.closest(".chip[data-c]");if(h)shop(h.dataset.c);if(e.target.id==="modal")closeM()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 document.querySelectorAll(".cform").forEach(fm=>fm.onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),m=f.querySelector(".cfm");
+ if(WEB3FORMS_KEY){m.textContent="Sending...";try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"Website message from "+d.name,from_name:"HIDE & CRAFT website",name:d.name,email:d.email,message:d.message})});const j=await r.json();if(j.success){m.textContent="Thank you! We will reply soon.";f.reset();return}}catch(x){}m.textContent="Could not send. Please email us directly.";return}
  if(FORMSPREE_ID){try{const r=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});if(r.ok){m.textContent="Thank you! We will reply soon.";f.reset();return}}catch(x){}m.textContent="Could not send. Please email us directly.";return}
  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Website message from "+d.name)}&body=${encodeURIComponent(d.message+"\n\nFrom: "+d.name+" ("+d.email+")")}`});
 $("#waFab").href=wa();$("#waContact").href=wa();$("#waHome").href=wa();$("#waCustom").href=wa("Hello HIDE & CRAFT, I want a custom order.");$("#yr").textContent=new Date().getFullYear();
