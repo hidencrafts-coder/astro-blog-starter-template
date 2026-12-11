@@ -100,7 +100,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 <main>
 <section class="pg" id="p-home">
  <img src="/banner.jpg" alt="HIDE &amp; CRAFT" style="width:100%;display:block">
-<div id="sale" style="display:none"><h2>NEW YEAR SALE</h2><p><b>7% OFF every product</b> in our shop. Genuine leather jackets, sheepskin, motorbike gear and more, handcrafted to order. Prices are already reduced. Hurry, the sale ends soon!</p><div class="cd"><div><b id="sd">0</b><span>Days</span></div><div><b id="sh">0</b><span>Hours</span></div><div><b id="sm">0</b><span>Minutes</span></div><div><b id="ss">0</b><span>Seconds</span></div></div><a class="btn" href="#shop">Shop the sale</a></div>
+<div id="sale" style="display:none"><h2>NEW YEAR SALE</h2><p><b>10% OFF every product</b> in our shop. Genuine leather jackets, sheepskin, motorbike gear and more, handcrafted to order. Prices are already reduced. Hurry, the sale ends soon!</p><div class="cd"><div><b id="sd">0</b><span>Days</span></div><div><b id="sh">0</b><span>Hours</span></div><div><b id="sm">0</b><span>Minutes</span></div><div><b id="ss">0</b><span>Seconds</span></div></div><a class="btn" href="#shop">Shop the sale</a></div>
 <div class="hero"><div class="wrap">
 <div><h1>Handcrafted with Passion, Made to Last</h1>
 <p>Premium genuine leather jackets and custom apparel, made fresh for you in Pakistan. Timeless design, quality hides and careful craftsmanship, delivered worldwide.</p>
@@ -288,7 +288,7 @@ const save=()=>{try{sessionStorage.setItem("hc",JSON.stringify(cart))}catch(e){}
 const NAV=[["home","Home"],["shop","Shop"],["gallery","Gallery"],["about","About"],["shipping","Shipping"],["returns","Returns"],["custom","Custom orders"],["payments","Payments"],["contact","Contact"]];
 function renderNav(){const n=cart.reduce((a,c)=>a+c.qty,0);$("#nav").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join("")+`<a class="cartb" href="#cart">Cart (${n})</a>`;mark()}
 function mark(){const k=(location.hash.slice(1)||"home").split("-")[0];$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k))}
-const SALE_PCT=7, SALE_END=new Date("2027-01-10T23:59:59+05:00").getTime();
+const SALE_PCT=10, SALE_END=new Date("2027-01-10T23:59:59+05:00").getTime();
 const saleOn=()=>Date.now()<SALE_END;
 const r2=n=>Math.round(n*100)/100, fm=n=>Number.isInteger(n)?String(n):n.toFixed(2);
 const sp=p=>saleOn()?r2(p.price*(100-SALE_PCT)/100):p.price;
@@ -313,7 +313,7 @@ function open_(i){const p=PRODUCTS[i],im=pics(p);let sz=p.sizes&&p.sizes[0];
  <p style="margin-top:12px"><label>Quantity<input type="number" id="qty" min="1" value="1" style="width:90px"></label></p>
  <button class="btn" id="add">Add to cart</button> <a class="btn wa" id="wao" target="_blank" rel="noopener">Order on WhatsApp</a>
  <p class="note" style="margin-top:12px">Free delivery to the USA. Made fresh in 7-10 working days. Custom options on request.</p></div>`;
- const upd=()=>{$("#wao").href=wa(`Hello HIDE & CRAFT, I want to order: ${p.title}, size ${sz}, qty ${$("#qty").value}, $${fm(sp(p))} USD each${saleOn()?" (NEW YEAR SALE, 7% off)":""}.`)};upd();
+ const upd=()=>{$("#wao").href=wa(`Hello HIDE & CRAFT, I want to order: ${p.title}, size ${sz}, qty ${$("#qty").value}, $${fm(sp(p))} USD each${saleOn()?" (NEW YEAR SALE, 10% off)":""}.`)};upd();
  $("#mb").onclick=e=>{const t=e.target;
   if(t.dataset.s){$("#big").src=t.dataset.s;$$(".th img").forEach(x=>x.classList.toggle("on",x===t))}
   if(t.dataset.z){sz=t.dataset.z;$$(".sz").forEach(x=>x.classList.toggle("on",x===t));upd()}
@@ -324,7 +324,7 @@ function chart(p){return `<a href="images/size-guide.jpg" target="_blank" rel="n
 function closeM(){$("#modal").classList.remove("on")}
 function renderCart(){const b=$("#cartBox");if(!cart.length){b.innerHTML='<p>Your cart is empty.</p><a class="btn" href="#shop">Continue shopping</a>';return}
  let tot=0;const rows=cart.map((c,n)=>{const p=PRODUCTS[c.i];tot=r2(tot+sp(p)*c.qty);return `<tr><td style="text-align:left">${p.title}</td><td>${c.size}</td><td>${c.qty}</td><td>$${fm(r2(sp(p)*c.qty))}</td><td><button class="chip" data-r="${n}">Remove</button></td></tr>`}).join("");
- const msg=`Hello HIDE & CRAFT, I want to order:\n`+cart.map(c=>`- ${PRODUCTS[c.i].title}, size ${c.size}, qty ${c.qty}`).join("\n")+`\nTotal: $${fm(tot)} USD${saleOn()?" (NEW YEAR SALE 7% off applied)":""}`;
+ const msg=`Hello HIDE & CRAFT, I want to order:\n`+cart.map(c=>`- ${PRODUCTS[c.i].title}, size ${c.size}, qty ${c.qty}`).join("\n")+`\nTotal: $${fm(tot)} USD${saleOn()?" (NEW YEAR SALE 10% off applied)":""}`;
  b.innerHTML=`<table><tr><th>Item</th><th>Size</th><th>Qty</th><th>Price</th><th></th></tr>${rows}</table><p style="font-size:20px;margin:10px 0"><b>Total: $${fm(tot)} USD</b> (free delivery to the USA)</p>
  <p>Send your order to us and we will confirm the details. You then pay by bank transfer or Payoneer (<a href="#payments">payment details</a>).</p>
  <a class="btn wa" target="_blank" rel="noopener" href="${wa(msg)}">Send order on WhatsApp</a> <a class="btn alt" href="mailto:${EMAIL}?subject=${encodeURIComponent("New order")}&body=${encodeURIComponent(msg)}">Send order by email</a>`;
