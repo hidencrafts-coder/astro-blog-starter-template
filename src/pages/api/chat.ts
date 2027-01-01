@@ -5,7 +5,7 @@ export const prerender = false;
 
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const SITE = "https://www.hideandcrafts.com";
-const SALE_END = Date.parse("2027-01-10T23:59:59+05:00");
+const SALE_END = Date.parse("2027-01-31T23:59:59+05:00");
 
 // Keep these facts in step with the policy pages on the website.
 const FACTS = `Business: HIDE & CRAFT, Main Daska Road, Sialkot, Pakistan. Handmade genuine leather jackets and apparel.
@@ -46,7 +46,7 @@ If you do not know, or the visitor wants to order, get a quote or check an order
 Never write bank account numbers; link to the payments page.
 
 ${FACTS}
-${sale ? "Current offer: New Year Sale, 10% off every product until 10 January 2027." : ""}
+${sale ? "Current offer: New Year Sale, 10% off every product until 31 January 2027." : ""}
 Categories: ${categories}
 Matching products:
 ${list.length ? list.join("\n") : "(none matched; ask what style, colour or gender they want)"}`;

@@ -290,7 +290,7 @@ const save=()=>{try{sessionStorage.setItem("hc",JSON.stringify(cart))}catch(e){}
 const NAV=[["home","Home"],["shop","Shop"],["gallery","Gallery"],["about","About"],["shipping","Shipping"],["returns","Returns"],["custom","Custom orders"],["payments","Payments"],["contact","Contact"]];
 function renderNav(){const n=cart.reduce((a,c)=>a+c.qty,0);$("#nav").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join("")+`<a class="cartb" href="#cart">Cart (${n})</a>`;mark()}
 function mark(){const k=(location.hash.slice(1)||"home").split("-")[0];$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k))}
-const SALE_PCT=10, SALE_END=new Date("2027-01-10T23:59:59+05:00").getTime();
+const SALE_PCT=10, SALE_END=new Date("2027-01-31T23:59:59+05:00").getTime();
 const saleOn=()=>Date.now()<SALE_END;
 const r2=n=>Math.round(n*100)/100, fm=n=>Number.isInteger(n)?String(n):n.toFixed(2);
 const sp=p=>saleOn()?r2(p.price*(100-SALE_PCT)/100):p.price;
