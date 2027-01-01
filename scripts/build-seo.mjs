@@ -87,6 +87,7 @@ const foot = `</main>
 <p style="margin-top:8px"><a href="/">Home</a><a href="/#shipping">Shipping</a><a href="/#returns">Returns</a><a href="/#custom">Custom orders</a><a href="/#contact">Contact</a>${usedCats.map((c) => `<a href="/category/${slugify(c)}/">${esc(c)}</a>`).join("")}</p>
 <p style="margin-top:8px">${EMAIL} · +92 337 5825391</p></div></footer>
 <script>(function(){var E=new Date("2027-01-10T23:59:59+05:00").getTime();if(Date.now()>=E)return;var r=function(n){n=Math.round(n*90)/100;return n%1?n.toFixed(2):String(n)};document.querySelectorAll("[data-p]").forEach(function(e){var o=+e.dataset.p;e.innerHTML='<span class="was">$'+o+'</span><span class="now">$'+r(o)+' USD</span>'});var b=document.createElement("div");b.className="sale";b.innerHTML='NEW YEAR SALE: 10% OFF EVERY PRODUCT. <a href="/" style="color:#fff">See the countdown</a>';document.body.insertBefore(b,document.body.firstChild)})();</script>
+<script src="/chat.js" defer></script>
 </body></html>
 `;
 
@@ -111,6 +112,10 @@ const imgs = (p) => (p.images && p.images.length ? p.images : []).map(abs);
 
 fs.rmSync(path.join(pub, "products"), { recursive: true, force: true });
 fs.rmSync(path.join(pub, "category"), { recursive: true, force: true });
+
+// ---- product list used by the chat assistant (src/pages/api/chat.ts) ----
+fs.mkdirSync(path.join(root, "src", "data"), { recursive: true });
+fs.writeFileSync(path.join(root, "src", "data", "catalog.json"), JSON.stringify(PRODUCTS.map((p) => ({ title: p.title, cat: p.cat, price: p.price, url: `${SITE}/products/${p.slug}/`, desc: p.desc.slice(0, 220) }))) + "\n");
 
 // ---- product pages ----
 for (const p of PRODUCTS) {
